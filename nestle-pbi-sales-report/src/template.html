@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Relatório de Vendas 2014–2017</title>
+<script>/*CHARTJS*/</script>
+<style>
+:root{--bg:#f6f5f2;--card:#fff;--ink:#1d2330;--mut:#6b7280;--line:#e5e2db;--a:#1f5f8b;--b:#d9822b;--c:#3a9a7a;--d:#9a5fa0;--bad:#b3261e;--good:#1b7a4b}
+@media(prefers-color-scheme:dark){:root{--bg:#14171c;--card:#1d2128;--ink:#e8eaee;--mut:#9aa3b2;--line:#2c323c;--a:#5aa7d6;--b:#e8a45e;--c:#5bc0a0;--d:#c28ac8;--bad:#ff8a80;--good:#6fd39b}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:1240px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:22px;margin:0}h2{font-size:15px;margin:0 0 10px}.sub{color:var(--mut);font-size:13px}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:14px 0 16px;padding:12px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+label{display:flex;flex-direction:column;font-size:11px;color:var(--mut);gap:3px;text-transform:uppercase;letter-spacing:.04em}
+select,input{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.k .l{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}.k .v{font-size:22px;font-weight:650;margin-top:2px;font-variant-numeric:tabular-nums}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:12px;margin-bottom:12px}
+.s4{grid-column:span 4}.s5{grid-column:span 5}.s6{grid-column:span 6}.s7{grid-column:span 7}.s8{grid-column:span 8}.s12{grid-column:span 12}
+@media(max-width:900px){.s4,.s5,.s6,.s7,.s8{grid-column:span 12}}
+.ch{position:relative;height:260px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}th{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+.ins{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px}.ins .card{border-left:3px solid var(--a)}.ins b{display:block;margin-bottom:3px}
+.note{font-size:12px;color:var(--mut)}.pos{color:var(--good)}.neg{color:var(--bad)}
+ul.q{margin:6px 0 0;padding-left:18px}ul.q li{margin:3px 0}
+</style></head><body><div class="wrap">
+<h1>Relatório de Vendas · 2014–2017</h1>
+<div class="sub">Base: 4 arquivos de vendas (54.530 linhas) + dimensões. Dados já tratados (ver seção "Tratamentos aplicados"). Receita = Units × RetailPrice · Custo = Units × StandardCost.</div>
+
+<div class="bar">
+<label>Ano<select id="fy"></select></label>
+<label>País<select id="fc"></select></label>
+<label>Data de referência (medidas de tempo)<input type="date" id="ref"></label>
+<span class="note" style="align-self:center">YTD, YTD LY, MAT e MTD usam o filtro de país e a data de referência.</span>
+</div>
+
+<div class="kpis" id="kpis"></div>
+
+<div class="grid">
+<div class="card s8"><h2>Receita mensal por ano (filtro de país aplicado)</h2><div class="ch"><canvas id="c1"></canvas></div></div>
+<div class="card s4"><h2>Market Share (MS%) por país</h2><div class="ch"><canvas id="c2"></canvas></div><div class="note">Receita do país ÷ receita total do período selecionado (base 100%). Ignora o filtro de país.</div></div>
+</div>
+
+<div class="grid">
+<div class="card s6"><h2>Medidas de tempo</h2><table id="tm"></table><div class="note" id="tmn"></div></div>
+<div class="card s6"><h2>Gross Profit % por país e cidade</h2><table id="geo"></table></div>
+</div>
+
+<div class="grid">
+<div class="card s6"><h2>Receita por produto</h2><div class="ch" style="height:340px"><canvas id="c3"></canvas></div></div>
+<div class="card s6"><h2>Categoria · Subcategoria · Vendedor</h2><div class="ch" style="height:340px"><canvas id="c4"></canvas></div></div>
+</div>
+
+<h2 style="margin-top:18px">Insights</h2>
+<div class="ins" id="ins">
+<div class="card"><b>2017 cresceu +36%, mas quase tudo veio de fora da Alemanha</b>Receita: 28,7M (2014) → 29,7M → 28,6M → 39,0M (2017). República Tcheca (+137%) e Dinamarca (+141%) explicam o salto; a Alemanha cresceu só +2,2%. Participação da Alemanha caiu de ~75% para 56%.</div>
+<div class="card"><b>Margem praticamente fixa em ~68,9%</b>GP% é ~68,9% em todos os anos e países; nas cidades varia só de 68,6% (Brno) a 69,4% (Ostrava), por mix de produtos. Isso ocorre porque o custo padrão é ~31% do preço de varejo em todos os produtos. O crescimento é de volume, não de preço, mix ou margem. Vale checar se o StandardCost é realista.</div>
+<div class="card"><b>Efeito "mais dias de venda" em 2017</b>2017 tem vendas em 365 dias, contra 255–262 nos anos anteriores. A receita média por dia de venda caiu (106,8 mil vs ~112 mil), então parte do crescimento vem de calendário/cobertura, não de intensidade diária.</div>
+<div class="card"><b>Concentração geográfica e de vendedores</b>Frankfurt + Berlin = 59% da receita; Ellen Woody (Berlim) 27,3% e John White 21,6%. Os outros 5 vendedores ficam entre 10–10,4% cada.</div>
+<div class="card"><b>Três produtos lideram</b>Quad Red (#4), Quad Green (#6) e Black Monk Blue (#5) somam ~38% da receita, todos com preço de varejo 43,95. Carlota (#10 e #11) vem na sequência (~17%).</div>
+<div class="card"><b>Categoria "Special" domina</b>Special = 64,5% da receita (Extra sozinha = 49,9%); General = 35,5%. Micro e Regular são as menores subcategorias (~14–15% cada).</div>
+</div>
+
+<h2 style="margin-top:18px">Tratamentos aplicados (aprovados)</h2>
+<div class="card note"><ul class="q">
+<li><b>Product:</b> 2 linhas duplicadas removidas (IDs 7 e 10) → PK única; sem isso a receita inflaria 16,4%.</li>
+<li><b>IDs:</b> prefixo "ID - " removido de SalesRepID e CategoryKey (tolerando "ID -1").</li>
+<li><b>Date:</b> texto d.M.yyyy convertido para data. <b>Location:</b> dividida em Country e City; GeoKey = País|Cidade.</li>
+<li><b>Ponto de atenção aberto:</b> os produtos #3 e #9 têm o mesmo nome e cor (Magnum Green) com preços diferentes (23,95 vs 26,95). Mantidos separados; rótulos incluem o ID.</li>
+<li><b>Moeda:</b> os arquivos não informam moeda. Valores exibidos sem símbolo, só numéricos.</li>
+</ul></div>
+</div>
+<script>
+const D=/*DATA*/null;
+const BASE=Date.UTC(2014,0,1),DAY=864e5;
+const R=D.rows.map(r=>({t:BASE+r[0]*DAY,city:r[1],ctry:D.countries[r[1]],p:r[2],rep:r[3],rev:r[4],cost:r[5],u:r[6]}));
+const mo=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+const f0=n=>Math.round(n).toLocaleString('pt-BR'),fm=n=>(n/1e6).toLocaleString('pt-BR',{maximumFractionDigits:2})+' M',pc=n=>(n*100).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+'%';
+const yr=t=>new Date(t).getUTCFullYear(),mn=t=>new Date(t).getUTCMonth();
+const sum=a=>a.reduce((s,r)=>({rev:s.rev+r.rev,cost:s.cost+r.cost,u:s.u+r.u}),{rev:0,cost:0,u:0});
+const countries=[...new Set(D.countries)].sort();
+const fy=document.getElementById('fy'),fc=document.getElementById('fc'),ref=document.getElementById('ref');
+fy.innerHTML='<option value="0">Todos</option>'+[2014,2015,2016,2017].map(y=>`<option>${y}</option>`).join('');
+fc.innerHTML='<option value="">Todos</option>'+countries.map(c=>`<option>${c}</option>`).join('');
+const iso=t=>new Date(t).toISOString().slice(0,10);
+const maxT=Math.max(...R.map(r=>r.t));ref.value=iso(maxT);
+fy.onchange=()=>{ if(+fy.value) ref.value=iso(Math.max(...R.filter(r=>yr(r.t)==+fy.value).map(r=>r.t))); else ref.value=iso(maxT); draw()};
+fc.onchange=ref.onchange=()=>draw();
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+let ch={};
+function mk(id,cfg){ if(ch[id])ch[id].destroy(); ch[id]=new Chart(document.getElementById(id),cfg);}
+function draw(){
+ const Y=+fy.value,C=fc.value,tx=css('--mut'),gr=css('--line');
+ Chart.defaults.color=tx;Chart.defaults.borderColor=gr;
+ const byC=R.filter(r=>!C||r.ctry==C), sel=byC.filter(r=>!Y||yr(r.t)==Y);
+ const s=sum(sel),days=new Set(sel.map(r=>r.t)).size,gp=s.rev-s.cost;
+ const k=[['Total Revenue',fm(s.rev)],['Total Cost',fm(s.cost)],['Gross Profit',fm(gp)],['Gross Profit %',s.rev?pc(gp/s.rev):'–'],['Média vendas/dia',days?f0(s.rev/days):'–'],['Unidades',f0(s.u)]];
+ document.getElementById('kpis').innerHTML=k.map(x=>`<div class="card k"><div class="l">${x[0]}</div><div class="v">${x[1]}</div></div>`).join('');
+ // c1 receita mensal por ano
+ const cols=[css('--a'),css('--b'),css('--c'),css('--d')];
+ mk('c1',{type:'line',data:{labels:mo,datasets:[2014,2015,2016,2017].map((y,i)=>{const a=Array(12).fill(0);byC.filter(r=>yr(r.t)==y).forEach(r=>a[mn(r.t)]+=r.rev);return{label:y,data:a,borderColor:cols[i],backgroundColor:cols[i],borderWidth:Y&&Y!=y?1:2.5,pointRadius:2,tension:.25}})},options:{maintainAspectRatio:false,plugins:{tooltip:{callbacks:{label:c=>`${c.dataset.label}: ${f0(c.raw)}`}}},scales:{y:{ticks:{callback:v=>v/1e6+' M'}}}}});
+ // c2 MS%
+ const per=R.filter(r=>!Y||yr(r.t)==Y),tot=sum(per).rev;
+ const ms=countries.map(c=>sum(per.filter(r=>r.ctry==c)).rev/tot);
+ mk('c2',{type:'bar',data:{labels:countries,datasets:[{data:ms,backgroundColor:[cols[1],cols[2],cols[0]]}]},options:{indexAxis:'y',maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>pc(c.raw)}}},scales:{x:{max:1,ticks:{callback:v=>v*100+'%'}}}}});
+ // tempo
+ const rt=Date.parse(ref.value),d=new Date(rt),RY=d.getUTCFullYear(),RM=d.getUTCMonth(),RD=d.getUTCDate();
+ const U=(a,b)=>sum(byC.filter(r=>r.t>=a&&r.t<=b)).rev;
+ const ytd=U(Date.UTC(RY,0,1),rt),ly=U(Date.UTC(RY-1,0,1),Date.UTC(RY-1,RM,RD)),mat=U(Date.UTC(RY-1,RM,RD+1),rt),mtd=U(Date.UTC(RY,RM,1),rt);
+ const dl=ly?(ytd/ly-1):null;
+ document.getElementById('tm').innerHTML=`<tr><th>Medida</th><th>Valor</th></tr><tr><td>Total Revenue YTD</td><td>${f0(ytd)}</td></tr><tr><td>Total Revenue YTD LY</td><td>${f0(ly)}</td></tr><tr><td>Variação YTD vs YTD LY</td><td class="${dl>=0?'pos':'neg'}">${dl==null?'–':(dl>=0?'+':'')+pc(dl)}</td></tr><tr><td>Total Revenue MAT (12 meses)</td><td>${f0(mat)}</td></tr><tr><td>Total Revenue MTD</td><td>${f0(mtd)}</td></tr>`;
+ document.getElementById('tmn').textContent=`Data de referência: ${ref.value.split('-').reverse().join('/')}${C?' · '+C:''}.`;
+ // geo
+ let h='<tr><th>País / Cidade</th><th>Receita</th><th>Gross Profit</th><th>GP%</th></tr>';
+ countries.filter(c=>!C||c==C).forEach(c=>{const a=sum(sel.filter(r=>r.ctry==c));h+=`<tr><td><b>${c}</b></td><td>${f0(a.rev)}</td><td>${f0(a.rev-a.cost)}</td><td>${a.rev?pc((a.rev-a.cost)/a.rev):'–'}</td></tr>`;
+  D.cities.forEach((ct,i)=>{if(D.countries[i]!=c)return;const b=sum(sel.filter(r=>r.city==i));h+=`<tr><td style="padding-left:20px">${ct}</td><td>${f0(b.rev)}</td><td>${f0(b.rev-b.cost)}</td><td>${b.rev?pc((b.rev-b.cost)/b.rev):'–'}</td></tr>`})});
+ document.getElementById('geo').innerHTML=h;
+ // produtos
+ const pr=D.prods.map((p,i)=>({n:p[0],...sum(sel.filter(r=>r.p==i))})).sort((a,b)=>b.rev-a.rev);
+ mk('c3',{type:'bar',data:{labels:pr.map(x=>x.n),datasets:[{data:pr.map(x=>x.rev),backgroundColor:css('--a')}]},options:{indexAxis:'y',maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>`Receita ${f0(c.raw)} · GP% ${pc((pr[c.dataIndex].rev-pr[c.dataIndex].cost)/pr[c.dataIndex].rev)}`}}},scales:{x:{ticks:{callback:v=>v/1e6+' M'}}}}});
+ // c4: subcat + vendedores
+ const sc=[...new Set(D.prods.map(p=>p[1]))],sr=sc.map(n=>sum(sel.filter(r=>D.prods[r.p][1]==n)).rev);
+ const rp=D.reps.map((n,i)=>[n,sum(sel.filter(r=>r.rep==i)).rev]).sort((a,b)=>b[1]-a[1]);
+ const lab=[...sc.map(x=>'Sub: '+x),...rp.map(x=>'Vend.: '+x[0])],vals=[...sr,...rp.map(x=>x[1])];
+ mk('c4',{type:'bar',data:{labels:lab,datasets:[{data:vals,backgroundColor:lab.map(l=>l.startsWith('Sub')?css('--b'):css('--c'))}]},options:{indexAxis:'y',maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>f0(c.raw)}}},scales:{x:{ticks:{callback:v=>v/1e6+' M'}}}}});
+}
+draw();matchMedia('(prefers-color-scheme:dark)').onchange=draw;
+</script></body></html>
