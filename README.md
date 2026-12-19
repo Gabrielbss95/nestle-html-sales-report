@@ -1,4 +1,4 @@
-# Relatório de Vendas 2014–2017 (teste Power BI)
+# Relatório de Vendas 2014–2017 (Power BI para HTML)
 
 Dashboard HTML e pipeline de tratamento para os dados de vendas do teste de Power BI (Nestlé · DOT Team). Os indicadores seguem o enunciado do teste: receita, custo, lucro bruto, GP%, média de vendas por dia, market share e medidas de tempo.
 
